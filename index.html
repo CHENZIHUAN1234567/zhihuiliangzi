@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>智绘量子｜基于 Python 语言的量子力学 AI 教学仿真平台</title>
+<style>
+:root {
+  --blue:#1d4ed8; --blue2:#06b6d4; --ink:#0f172a; --muted:#64748b; --bg:#f8fbff; --card:#ffffff; --line:#dbeafe; --deep:#08162f;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--ink);background:var(--bg);}
+a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);border-bottom:1px solid rgba(148,163,184,.25)}
+.nav-inner{max-width:1240px;margin:0 auto;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:24px;letter-spacing:.02em}
+.brand img{width:42px;height:42px;border-radius:12px;object-fit:cover;box-shadow:0 8px 24px rgba(37,99,235,.18)}
+.nav-links{display:flex;gap:26px;color:#475569;font-weight:700;font-size:14px} .nav-links a:hover{color:var(--blue)}
+.nav-cta{background:#0f172a;color:white;padding:12px 18px;border-radius:999px;font-weight:800;font-size:14px;box-shadow:0 12px 28px rgba(15,23,42,.18)}
+.section{padding:96px 28px} .container{max-width:1240px;margin:0 auto} .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:999px;color:#1e40af;font-weight:800;font-size:13px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue2));box-shadow:0 0 0 5px rgba(37,99,235,.10)}
+.hero{position:relative;min-height:100vh;padding:118px 28px 72px;overflow:hidden;background:radial-gradient(circle at 20% 10%, #dbeafe 0, transparent 34%),radial-gradient(circle at 80% 20%, #e0f2fe 0, transparent 35%),linear-gradient(180deg,#ffffff 0%,#f8fbff 74%,#eef6ff 100%)}
+.hero::before{content:"";position:absolute;inset:-10%;background-image:linear-gradient(rgba(29,78,216,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(29,78,216,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.55),transparent 80%);}
+.hero-inner{position:relative;z-index:2;max-width:1300px;margin:0 auto;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.hero h1{margin:18px 0 14px;font-size:clamp(68px,8vw,118px);line-height:.88;letter-spacing:-.08em;font-weight:1000;color:#0b1f52}
+.hero h1 span{background:linear-gradient(135deg,#1d4ed8,#0ea5e9,#7c3aed);-webkit-background-clip:text;color:transparent}
+.hero .subtitle{font-size:28px;font-weight:900;line-height:1.28;margin:0 0 16px;color:#0f172a}
+.hero .desc{font-size:18px;line-height:1.9;color:#475569;max-width:670px;margin-bottom:28px}
+.actions{display:flex;gap:14px;flex-wrap:wrap} .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border-radius:16px;font-weight:900;border:1px solid #bfdbfe;transition:.2s;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,#2563eb,#0891b2);color:white;box-shadow:0 16px 35px rgba(37,99,235,.28)} .btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(37,99,235,.36)} .btn-ghost{background:rgba(255,255,255,.72);color:#0f172a} .btn-ghost:hover{border-color:#2563eb;transform:translateY(-2px)}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px} .stat{background:white;border:1px solid #dbeafe;border-radius:18px;padding:13px 16px;box-shadow:0 10px 30px rgba(30,64,175,.08)} .stat b{font-size:22px;color:#1d4ed8} .stat span{display:block;font-size:12px;color:#64748b;margin-top:2px}
+.product-stack{position:relative;min-height:470px} .shot-main{position:relative;z-index:3;border-radius:28px;padding:10px;background:rgba(255,255,255,.70);border:1px solid rgba(191,219,254,.9);box-shadow:0 35px 90px rgba(15,23,42,.20);transform:rotate(.8deg)} .shot-main img{border-radius:20px}
+.shot-back{position:absolute;inset:70px -10px auto 70px;z-index:1;border-radius:26px;padding:9px;background:rgba(255,255,255,.58);border:1px solid #bfdbfe;box-shadow:0 20px 60px rgba(15,23,42,.15);transform:rotate(-4deg);opacity:.78} .shot-back img{border-radius:18px}
+.float-badge{position:absolute;right:20px;bottom:10px;z-index:4;background:#0f172a;color:white;border-radius:22px;padding:18px 20px;box-shadow:0 22px 60px rgba(15,23,42,.28)} .float-badge b{font-size:25px;color:#67e8f9} .float-badge span{display:block;font-size:13px;color:#cbd5e1;margin-top:4px}
+.title-block{text-align:center;margin-bottom:46px} .title-block h2{margin:16px 0 10px;font-size:clamp(34px,4vw,56px);line-height:1.08;letter-spacing:-.04em} .title-block p{margin:0 auto;color:#64748b;font-size:18px;line-height:1.8;max-width:780px}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px} .pain{position:relative;overflow:hidden;background:white;border:1px solid #dbeafe;border-radius:30px;padding:30px;box-shadow:0 16px 40px rgba(30,64,175,.07)} .pain::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:linear-gradient(135deg,#dbeafe,#cffafe);opacity:.72} .pain .num{position:relative;z-index:2;color:#2563eb;font-weight:1000;font-size:13px;letter-spacing:.08em} .pain h3{position:relative;z-index:2;font-size:24px;margin:14px 0 10px} .pain p{position:relative;z-index:2;color:#475569;line-height:1.8;margin:0}
+.case{background:linear-gradient(135deg,#07182f,#0b2a5b 55%,#082f49);color:white;position:relative;overflow:hidden} .case::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 10%,rgba(34,211,238,.26),transparent 32%),radial-gradient(circle at 10% 70%,rgba(37,99,235,.24),transparent 40%)}
+.case-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center} .case h2{font-size:46px;line-height:1.15;margin:10px 0 14px;letter-spacing:-.04em} .case p{color:#dbeafe;line-height:1.8;font-size:17px} .case-img{border-radius:28px;overflow:hidden;border:1px solid rgba(125,211,252,.35);box-shadow:0 30px 80px rgba(0,0,0,.38);background:#fff;padding:8px} .steps{display:grid;gap:14px;margin-top:28px} .step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:16px;border:1px solid rgba(191,219,254,.22);background:rgba(255,255,255,.07);border-radius:20px} .step b{width:44px;height:44px;border-radius:16px;background:#38bdf8;color:#031b34;display:flex;align-items:center;justify-content:center} .step h4{margin:0 0 4px;font-size:17px} .step span{color:#cbd5e1;line-height:1.55;font-size:14px}
+.module-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px} .module-card{background:white;border:1px solid #dbeafe;border-radius:26px;overflow:hidden;box-shadow:0 14px 34px rgba(30,64,175,.07);transition:.22s} .module-card:hover{transform:translateY(-6px);box-shadow:0 24px 52px rgba(30,64,175,.14)} .module-image{height:178px;background:#eff6ff;overflow:hidden} .module-image img{width:100%;height:100%;object-fit:cover;object-position:center} .module-body{padding:20px} .module-index{font-weight:1000;color:#2563eb;font-size:12px;letter-spacing:.08em;margin-bottom:8px} .module-body h3{font-size:20px;line-height:1.25;margin:0 0 10px} .module-body p{color:#475569;line-height:1.65;margin:0 0 14px;font-size:14px} .module-meta{display:grid;gap:8px} .module-meta span{background:#f1f5f9;color:#334155;border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.5}
+.ai-section{background:#ffffff} .ai-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:center} .ai-left{display:grid;gap:18px} .ai-icon-card{padding:26px;border-radius:28px;background:linear-gradient(135deg,#eff6ff,#ecfeff);border:1px solid #bfdbfe} .ai-icon-card img{width:96px;margin-bottom:18px} .ai-icon-card h3{font-size:32px;margin:0 0 12px} .ai-icon-card p{color:#475569;line-height:1.8;margin:0} .ai-feature-list{display:grid;gap:12px} .ai-feature-list div{padding:16px;border-radius:18px;background:white;border:1px solid #dbeafe;color:#334155;box-shadow:0 10px 26px rgba(30,64,175,.06)} .ai-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px} .phone-shot{border-radius:24px;overflow:hidden;border:1px solid #bfdbfe;background:#fff;box-shadow:0 18px 40px rgba(15,23,42,.1)} .phone-shot img{width:100%;height:390px;object-fit:cover;object-position:top}
+.modes{background:#f1f7ff} .mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px} .mode{background:white;border:1px solid #dbeafe;border-radius:30px;padding:30px;box-shadow:0 15px 36px rgba(30,64,175,.08)} .mode h3{font-size:28px;margin:0 0 12px} .mode p{color:#475569;line-height:1.8} .mode .flow{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px} .mode .flow span{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;border-radius:999px;padding:8px 12px;font-weight:800;font-size:13px}
+.arch{background:#0b1220;color:white} .arch .title-block p{color:#cbd5e1} .arch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px} .arch-col{padding:22px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)} .arch-col h3{margin:0 0 16px;color:#67e8f9} .arch-col span{display:block;margin:9px 0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);color:#e2e8f0}
+.entry-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px} .entry{background:white;border:1px solid #dbeafe;border-radius:28px;overflow:hidden;box-shadow:0 16px 42px rgba(30,64,175,.08);display:flex;flex-direction:column} .entry-img{height:190px;background:#eff6ff;overflow:hidden} .entry-img img{width:100%;height:100%;object-fit:cover;object-position:top} .entry-body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1} .entry-body h3{font-size:22px;margin:0} .entry-body p{color:#475569;line-height:1.7;margin:0;font-size:14px} .entry-tag{display:inline-flex;width:max-content;background:#e0f2fe;color:#0369a1;border-radius:999px;padding:7px 10px;font-weight:900;font-size:12px} .entry a{margin-top:auto;display:inline-flex;justify-content:center;padding:12px;border-radius:14px;background:#0f172a;color:white;font-weight:900}
+.cta{padding:86px 28px;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:white} .cta-box{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center} .cta h2{font-size:48px;margin:0 0 12px;letter-spacing:-.04em} .cta p{color:#dbeafe;line-height:1.8;margin:0} footer{padding:34px 28px;background:#fff;border-top:1px solid #dbeafe;color:#64748b} .foot{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap} .foot b{color:#0f172a}
+.reveal{opacity:0;transform:translateY(20px);transition:.6s ease} .reveal.show{opacity:1;transform:none}
+@media(max-width:1100px){.hero-inner,.case-grid,.ai-grid,.cta-box{grid-template-columns:1fr}.module-grid,.entry-grid,.arch-grid{grid-template-columns:repeat(2,1fr)}.product-stack{min-height:360px}.shot-back{display:none}}
+@media(max-width:720px){.nav-links,.nav-cta{display:none}.hero h1{font-size:62px}.pain-grid,.module-grid,.mode-grid,.entry-grid,.arch-grid,.ai-shots{grid-template-columns:1fr}.section{padding:70px 18px}.hero{padding:100px 18px 50px}.phone-shot img{height:auto}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner"><a class="brand" href="#top"><img src="assets/logo.jpg" alt="智绘量子 logo"><span>智绘量子</span></a><div class="nav-links"><a href="#problem">痛点</a><a href="#case">案例</a><a href="#modules">八大模块</a><a href="#ai">量子小智</a><a href="#entries">获取平台</a></div><a class="nav-cta" href="#entries">获取 Windows 版</a></div></nav>
+<header class="hero" id="top"><div class="hero-inner"><div class="hero-copy"><span class="eyebrow">AI 教学仿真平台 · Python 驱动</span><h1><span>智绘量子</span></h1><p class="subtitle">基于 Python 语言的量子力学 AI 教学仿真平台</p><p class="desc">围绕量子力学核心模型，提供二维曲线、三维等概率密度面、动态波包演化、PINN 求解与 AI 随堂助教，把抽象的波函数、概率密度和隧穿效应变成可观察、可交互、可追问的学习过程。</p><div class="actions"><a class="btn btn-primary" href="#entries">获取 Windows 版</a><a class="btn btn-ghost" href="#modules">浏览八大仿真模块</a></div><div class="hero-stats"><div class="stat"><b>8</b><span>核心仿真主题</span></div><div class="stat"><b>2D/3D</b><span>多形式可视化</span></div><div class="stat"><b>AI</b><span>页面级学习助手</span></div><div class="stat"><b>API</b><span>支持系统集成</span></div></div></div><div class="product-stack"><div class="shot-back"><img src="assets/home2.jpg" alt="智绘量子主页第二组模块"></div><div class="shot-main"><img src="assets/home1.jpg" alt="智绘量子主程序主页"></div><div class="float-badge"><b>8 个主题</b><span>模块按键向右轮播，AI 悬浮按钮随时唤出量子小智</span></div></div></div></header>
+<section class="section" id="problem"><div class="container"><div class="title-block reveal"><span class="eyebrow">教学问题</span><h2>不是公式不重要，而是学生缺少“看见公式”的方式</h2><p>智绘量子不是把教材内容搬到屏幕上，而是把量子力学中难观察、难想象、难追问的部分做成可交互的学习场景。</p></div><div class="pain-grid"><div class="pain reveal"><div class="num">痛点 01</div><h3>抽象概念难以形成图像</h3><p>波函数、概率密度、能级量子化、隧穿效应无法直接观察，学生容易停留在公式记忆层面。</p></div><div class="pain reveal"><div class="num">痛点 02</div><h3>公式、参数和结果割裂</h3><p>学生知道方程，却不清楚改变势阱宽度、势垒高度或量子数后，图像为什么会变化。</p></div><div class="pain reveal"><div class="num">痛点 03</div><h3>看懂图像缺少即时反馈</h3><p>仿真结果生成后，学生仍会追问“这个峰值代表什么”“为什么外侧不为 0”，需要及时解释和检测。</p></div></div></div></section>
+<section class="section case" id="case"><div class="container case-grid"><div class="case-text reveal"><span class="eyebrow">真实案例</span><h2>从一维深势阱开始，把量子隧穿讲透</h2><p>以一维深势阱为例，平台不是只给出一张曲线，而是让用户设置势阱参数、求解定态薛定谔方程、观察波函数在势阱内外的分布，并通过量子小智追问图像背后的物理含义。</p><div class="steps"><div class="step"><b>1</b><div><h4>设置势阱参数</h4><span>输入势阱中心、宽度、深度、x 范围和网格点数。</span></div></div><div class="step"><b>2</b><div><h4>生成波函数与能级</h4><span>平台计算束缚态能级，显示势阱形状和 ψ(x) 分布。</span></div></div><div class="step"><b>3</b><div><h4>观察非经典行为</h4><span>学生能看到势阱外波函数并不立刻为 0，而是指数衰减。</span></div></div><div class="step"><b>4</b><div><h4>呼出量子小智追问</h4><span>AI 结合当前页面、参数和结果解释“为什么会有隧穿”。</span></div></div></div></div><div class="case-img reveal"><img src="assets/deep_well.jpg" alt="一维深势阱仿真界面"></div></div></section>
+<section class="section" id="modules"><div class="container"><div class="title-block reveal"><span class="eyebrow">八大仿真主题</span><h2>主页八个入口，对应八类核心量子模型</h2><p>每个主题都不是静态图片，而是包含参数设置、计算按钮、教学说明、结果图像和 AI 悬浮助教的完整学习页面。</p></div><div class="module-grid">
+        <article class="module-card reveal">
+          <div class="module-image"><img src="assets/orbital_phys.jpg" alt="等概率密度面 · 物理视角"></div>
+          <div class="module-body">
+            <div class="module-index">主题 01</div>
+            <h3>等概率密度面 · 物理视角</h3>
+            <p>n、l、m 控制轨道量子数，展示氢原子轨道相位与空间概率云。</p>
+            <div class="module-meta"><span>输入：n / l / m</span><span>输出：3D 等概率密度面、相位颜色、空间坐标</span></div>
+          </div>
+        </article>
+        <article class="module-card reveal">
+          <div class="module-image"><img src="assets/orbital_chem_x.jpg" alt="等概率密度面 · 化学视角"></div>
+          <div class="module-body">
+            <div class="module-index">主题 02</div>
+            <h3>等概率密度面 · 化学视角</h3>
+            <p>按 1s、2p、3d 等化学轨道符号生成方向性轨道，适合理解轨道取向。</p>
+            <div class="module-meta"><span>输入：轨道符号</span><span>输出：2p / 3d / 4f 轨道等概率面</span></div>
+          </div>
+        </article>
+        <article class="module-card reveal">
+          <div class="module-image"><img src="assets/deep_well.jpg" alt="一维深势阱"></div>
+          <div class="module-body">
+            <div class="module-index">主题 03</div>
+            <h3>一维深势阱</h3>
+            <p>设置势阱位置、宽度和深度，求解定态薛定谔方程并观察隧穿。</p>
+            <div class="module-meta"><span>输入：x₀ / w / V₀ / 网格点数</span><span>输出：能级、波函数、经典-量子概率对比</span></div>
+          </div>
+        </article>
+        <article class="module-card reveal">
+          <div class="module-image"><img src="assets/harmonic.jpg" alt="一维谐振子"></div>
+          <div class="module-body">
+            <div class="module-index">主题 04</div>
+            <h3>一维谐振子</h3>
+            <p>调节量子数 n 与势场强度 k，对比量子波函数与经典概率分布。</p>
+            <div class="module-meta"><span>输入：n / k</span><span>输出：波函数、概率密度、经典对比图</span></div>
+          </div>
+        </article>
+        <article class="module-card reveal">
+          <div class="module-image"><img src="assets/hydrogen.jpg" alt="氢原子 R 方向波函数"></div>
+          <div class="module-body">
+            <div class="module-index">主题 05</div>
+            <h3>氢原子 R 方向波函数</h3>
+            <p>展示径向波函数 Rₙₗ(r) 与径向概率密度，理解电子云半径分布。</p>
+            <div class="module-meta"><span>输入：n / l</span><span>输出：径向波函数、径向概率密度</span></div>
+          </div>
+        </article>
+        <article class="module-card reveal">
+          <div class="module-image"><img src="assets/time_barrier.jpg" alt="含时薛定谔方程 · 势垒贯穿"></div>
+          <div class="module-body">
+            <div class="module-index">主题 06</div>
+            <h3>含时薛定谔方程 · 势垒贯穿</h3>
+            <p>模拟高斯波包撞击势垒的反射、透射和隧穿过程。</p>
+            <div class="module-meta"><span>输入：势垒参数、波包参数、时间步长</span><span>输出：动态概率密度、归一化检查</span></div>
+          </div>
+        </article>
+        <article class="module-card reveal">
+          <div class="module-image"><img src="assets/pinn.jpg" alt="PINN 求解器"></div>
+          <div class="module-body">
+            <div class="module-index">主题 07</div>
+            <h3>PINN 求解器</h3>
+            <p>用物理信息神经网络求解含时薛定谔方程，展示训练损失与波函数结构。</p>
+            <div class="module-meta"><span>输入：训练周期、势能类型</span><span>输出：损失曲线、Re/Im 波函数、概率密度</span></div>
+          </div>
+        </article>
+        <article class="module-card reveal">
+          <div class="module-image"><img src="assets/potential_2d.jpg" alt="二维势场求解"></div>
+          <div class="module-body">
+            <div class="module-index">主题 08</div>
+            <h3>二维势场求解</h3>
+            <p>支持二维势阱、二维谐振子、量子台球等模型，观察二维概率密度结构。</p>
+            <div class="module-meta"><span>输入：势场类型、n / m 量子数</span><span>输出：二维概率密度等高图、节点结构</span></div>
+          </div>
+        </article>
+</div></div></section>
+<section class="section ai-section" id="ai"><div class="container ai-grid"><div class="ai-left reveal"><div class="ai-icon-card"><img src="assets/ai_icon.jpg" alt="AI 悬浮按钮"><h3>量子小智：嵌入在仿真界面里的 AI 学习助手</h3><p>右上角蓝色 AI 按钮是全局悬浮入口。点击后唤出量子小智，它会结合当前页面标题、参数、计算结果和用户上传图片回答问题。</p></div><div class="ai-feature-list"><div><b>页面上下文感知：</b>自动读取当前页面内容，例如“一维深势阱”、势阱参数、当前能级与计算状态。</div><div><b>快捷提问：</b>内置“总结知识”“出三道题”“常见问题”，减少学生不知道怎么问的问题。</div><div><b>图文辅助：</b>支持图片上传与多模型切换，适合解释仿真截图、公式推导和图像含义。</div></div></div><div class="ai-shots reveal"><div class="phone-shot"><img src="assets/ai_summary.jpg" alt="量子小智总结知识"></div><div class="phone-shot"><img src="assets/ai_quiz.jpg" alt="量子小智出题检测"></div><div class="phone-shot"><img src="assets/ai_explain.jpg" alt="量子小智解释图像"></div></div></div></section>
+<section class="section modes" id="modes"><div class="container"><div class="title-block reveal"><span class="eyebrow">教与学</span><h2>同一个平台，老师和学生看到的是不同价值</h2><p>教师更关心课堂怎么讲清楚，学生更关心自己怎么理解。智绘量子把同一套仿真能力组织成两种使用路径。</p></div><div class="mode-grid"><div class="mode reveal"><h3>教师：从授课主题到课堂演示</h3><p>教师可以围绕“一维深势阱、量子谐振子、氢原子径向波函数”等主题生成教学流程，再用对应仿真页面展示参数变化，最后由量子小智生成课堂问题和课后练习。</p><div class="flow"><span>确定主题</span><span>选择模块</span><span>参数演示</span><span>AI 总结</span><span>出题检测</span></div></div><div class="mode reveal"><h3>学生：从看不懂到能解释</h3><p>学生遇到图像或公式疑问时，可以直接向量子小智追问，并回到仿真页面调参数验证自己的理解，让“公式—图像—物理意义”连起来。</p><div class="flow"><span>输入疑点</span><span>观察图像</span><span>追问原因</span><span>完成练习</span><span>修正理解</span></div></div></div></div></section>
+<section class="section arch"><div class="container"><div class="title-block reveal"><span class="eyebrow">技术支撑</span><h2>Python 驱动的量子仿真与 AI 教学架构</h2><p>平台把数值计算、可视化渲染、AI 交互和多入口封装拆分为不同层级，便于课堂使用，也便于后续接入网页、小程序和教学系统。</p></div><div class="arch-grid"><div class="arch-col reveal"><h3>用户层</h3><span>教师</span><span>学生</span><span>开发者</span><span>AI Agent</span></div><div class="arch-col reveal"><h3>入口层</h3><span>Windows 主程序</span><span>AI Skill</span><span>FastAPI API</span><span>微信小程序</span></div><div class="arch-col reveal"><h3>功能层</h3><span>量子仿真</span><span>3D 可视化</span><span>AI 答疑</span><span>练习生成</span></div><div class="arch-col reveal"><h3>算法/工具层</h3><span>有限差分法</span><span>分裂算符法</span><span>PINN</span><span>NumPy / SciPy / PyTorch</span></div></div></div></section>
+<section class="section" id="entries"><div class="container"><div class="title-block reveal"><span class="eyebrow">获取平台</span><h2>四种独立入口，降低不同用户的使用门槛</h2><p>Windows 主程序、AI Skill、FastAPI API、微信小程序并不是互相依赖的链条，而是面向不同场景的独立使用方式。</p></div><div class="entry-grid"><article class="entry reveal"><div class="entry-img"><img src="assets/windows_release.jpg" alt="Windows 主程序打包文件"></div><div class="entry-body"><span class="entry-tag">普通用户</span><h3>Windows 主程序</h3><p>适合教师课堂演示和学生本地完整体验。打包版本包含程序文件与使用说明，启动后进入八大仿真主题。</p><a href="#">获取 Windows 版</a></div></article><article class="entry reveal"><div class="entry-img"><img src="assets/skill_demo.jpg" alt="智绘量子 AI Skill 调用示意"></div><div class="entry-body"><span class="entry-tag">AI Agent</span><h3>AI Skill</h3><p>用户一句话调用 Skill，让 Agent 自动打开主程序界面，并按教师/学生身份生成课堂方案或学习辅导。</p><a href="#">查看 Skill 用法</a></div></article><article class="entry reveal"><div class="entry-img"><img src="assets/api_docs.jpg" alt="FastAPI 文档"></div><div class="entry-body"><span class="entry-tag">系统集成</span><h3>FastAPI API</h3><p>将已有 Flet 量子教学程序封装为 HTTP API，支持 /health、/api/calc、assistant、orbitals、schrodinger 等接口。</p><a href="#">查看 API 文档</a></div></article><article class="entry reveal"><div class="entry-img"><img src="assets/mini_program.jpg" alt="智绘量子微信小程序界面"></div><div class="entry-body"><span class="entry-tag">移动端</span><h3>微信小程序</h3><p>面向手机端轻量学习场景，按课堂顺序组织八个教学模块。二维码暂未开放，后续替换为正式入口。</p><a href="#">小程序内测中</a></div></article></div></div></section>
+<section class="cta"><div class="cta-box"><div><h2>准备好展示智绘量子了吗？</h2><p>这一版网页已经把真实截图、八大模块、量子小智、Windows 打包、API 文档和小程序界面组织进项目官网结构。后续只需要替换真实下载链接、小程序二维码和正式 Skill 验收截图。</p></div><a class="btn btn-primary" href="#top">回到首页</a></div></section>
+<footer><div class="foot"><div><b>智绘量子</b> ｜ 基于 Python 语言的量子力学 AI 教学仿真平台</div><div>第十二届湖北省大学生物理实验创新设计竞赛 · 自选类</div></div></footer>
+<script>
+const io=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
